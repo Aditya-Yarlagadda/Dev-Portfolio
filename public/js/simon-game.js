@@ -42,7 +42,9 @@ function randomize() {
 	randomAudio.play();
 	setTimeout(function () {
 		$(`.${chosenColor}`).classList.add("glow");
-		$("h1").innerHTML = "Click the glowing buttons in the correct order! Every round, you will have to memorize the order of one more.";
+		$("h1").innerHTML =
+			"Click the glowing buttons in the correct order! Every round, you will have to memorize the order of one more.";
+		$("h1").classList.add("description");
 	}, 300);
 	setTimeout(function () {
 		document.querySelectorAll(".box").forEach((el) => {
@@ -53,7 +55,7 @@ function randomize() {
 }
 
 function gameLogic(event) {
-	//add the loop to checked something like if their list = list that the game has created up to a certain point let them pass else commit fail
+	//loop to check if their list = list that the game has created up to a certain point let them pass else commit fail
 	document.querySelectorAll(".box").forEach((el) => {
 		el.removeEventListener("click", gameLogic);
 	});
@@ -65,7 +67,7 @@ function gameLogic(event) {
 		audio.pause();
 		audio.volume = 0.4;
 		audio.currentTime = 0;
-		audio.play()
+		audio.play();
 		playGame(); //keeps the round going
 	} else if (sameOrder(playerOrder, tempList)) {
 		audio.pause();
@@ -77,28 +79,30 @@ function gameLogic(event) {
 		}); // reads the event listeners and waits
 	} else {
 		$("h1").innerHTML = "Game Over";
-		audio = new Audio("Assets/sounds/wrong.mp3")
-		audio.play()
+		$("h1").classList.remove("description")
+		audio = new Audio("Assets/sounds/wrong.mp3");
+		audio.play();
 		$("body").style.backgroundColor = "red";
-		setTimeout(()=> {
+		setTimeout(() => {
 			$("body").style.backgroundColor = "#011f3f";
-		}, 500)
+		}, 500);
 	}
 }
 
 function playGame() {
-	if (roundCount !== "∞") { // only runs if the gamemode is not infinite
+	if (roundCount !== "∞") {
+		// only runs if the gamemode is not infinite
 		if (currentRound === roundCount) {
-			console.log("Game over");
 			$("h1").innerHTML = "Game Over, You Win!";
-			let audio = new Audio("Assets/sounds/winner.mp3")
+			$("h1").classList.remove("description")
+			let audio = new Audio("Assets/sounds/winner.mp3");
 			audio.volume = 0.5;
-			audio.play()
-			$("body").style.backgroundColor = "green"
-			setTimeout(()=> {
+			audio.play();
+			$("body").style.backgroundColor = "green";
+			setTimeout(() => {
 				$("body").style.backgroundColor = "#011f3f";
-			}, 1000)
-		return;
+			}, 1000);
+			return;
 		}
 	}
 	currentRound += 1; // tells the game the current round count.
@@ -124,17 +128,13 @@ function rushOut(el) {
 		var gameMode = $("input[name='rounds']:checked");
 		gameMode = gameMode.value;
 		if (gameMode === "custom") {
-			console.log(gameMode);
-			console.log(Number(custom.value));
 			roundCount = Number(custom.value);
 			playGame();
 		} else if (gameMode === "Infinite") {
-			console.log(gameMode);
-			$(".round-counter h2").innerHTML = "Round: 1/∞"
-			roundCount = "∞"
+			$(".round-counter h2").innerHTML = "Round: 1/∞";
+			roundCount = "∞";
 			playGame();
 		} else {
-			console.log(Number(gameMode));
 			roundCount = Number(gameMode); //sets the round count based on the option the player chose.
 			playGame();
 		}

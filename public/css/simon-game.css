@@ -259,3 +259,8 @@ h1 {
 .fade-in {
 	animation: fadein 2.5s ease-in forwards;
 }
+
+.description {
+	font-size: clamp(1rem, 10vw, 1.5rem);
+	max-width: 50%;
+}
