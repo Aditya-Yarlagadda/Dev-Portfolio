@@ -4,7 +4,7 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Aditya Yarlagadda</title>
-		<link rel="stylesheet" href="./css/main.css" />
+		<link rel="stylesheet" href="../css/main.css" />
 		<meta
 			name="description"
 			content="Portfolio of Aditya Yarlagadda - Developer, Artist, and Student. Web Projects, Artwork, and Achievements."
@@ -15,24 +15,33 @@
 			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
 			rel="stylesheet"
 		/>
-		<link rel="icon" href="Assets/images/logo.svg" type="image/svg+xml" />
+		<link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
 	</head>
 	<body>
-		<div class="gradient-top"></div>
-		<div class="header-box">
-			<div class="header-text">
-				<h1>Welcome! My name is</h1>
-				<h1 id="dev-name">Aditya Yarlagadda</h1>
-				<h3>This site is a work in progress, but until then, you can view finished parts of the website!</h3>
+		<header class="hero">
+			<nav class="header-nav">
+				<a href="/" class="logo">Aditya&lt;/&gt;</a>
+				<ul>
+					<li><a href="/" class="active">Home</a></li>
+					<li><a href="/experience">Experience</a></li>
+					<li><a href="/work">Work</a></li>
+				</ul>
+			</nav>
+			<div class="header-box">
+				<div class="header-text">
+					<h1 id="dev-name">Hi, I'm Aditya</h1>
+					<h3>Student, Developer, Artist</h3>
+				</div>
+				<div class="h-img-container">
+					<img
+						src="../assets/images/HeaderPhoto1.jpeg"
+						alt="Photo of Aditya Yarlagadda, Student Developer"
+						class="header-image"
+					/>
+				</div>
 			</div>
-			<div class="h-img-container">
-				<img
-					src="Assets/images/HeaderPhoto1.jpeg"
-					alt="Photo of Aditya Yarlagadda, Student Developer"
-					class="header-image"
-				/>
-			</div>
-		</div>
+		</header>
+
 		<ul>
 			<li>
 				<p><a href="/simon-game/">Simon Game</a></p>
@@ -42,6 +51,6 @@
 			</li>
 		</ul>
 
-		<script src="js/main.js"></script>
+		<script src="../js/main.js"></script>
 	</body>
 </html>

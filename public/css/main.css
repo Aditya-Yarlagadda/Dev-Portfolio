@@ -1,11 +1,74 @@
+:root {
+	--bg-color: rgb(1, 0, 14);
+	--blue: rgb(80, 130, 255);
+	--dark-blue: rgb(62, 94, 255);
+}
+
 body {
-	background-color: rgb(1, 0, 15);
-	background-image: radial-gradient(circle 300px at var(--x, 50%) var(--y, 50%), rgba(24, 97, 255, 0.156), transparent);
-	background-attachment: fixed;
+	background-color: var(--bg-color);
 	min-height: 100vh;
 	color: white;
 	font-family: "Plus Jakarta Sans";
 	margin: 0;
+}
+
+body::after {
+	content: "";
+	z-index: 1000;
+	position: fixed;
+	background-image: radial-gradient(circle 300px at var(--x, 50%) var(--y, 50%), rgba(24, 97, 255, 0.156), transparent);
+	pointer-events: none;
+	inset: 0;
+}
+
+.hero {
+	position: relative;
+	min-height: 0vh;
+	padding: 2rem clamp(1.5rem, 8vw, 8rem);
+	color: white;
+	background:
+		radial-gradient(ellipse 50% 300px at 50% -5%, rgba(57, 158, 252, 0.352), transparent),
+		radial-gradient(ellipse 40% 300px at 65% -5%, rgba(27, 38, 255, 0.362), transparent), var(--bg-color);
+}
+
+.hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background-image:
+		linear-gradient(rgba(69, 122, 255, 0.121) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+	background-size: 110px 110px;
+	mask-image: linear-gradient(to bottom, black, transparent 70%);
+}
+
+.hero > * {
+	position: relative;
+}
+
+.header-nav {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.header-nav ul {
+	display: flex;
+	justify-content: space-between;
+	list-style: none;
+	gap: clamp(1rem, 10vw, 3rem);
+	margin: 0;
+	padding: 0;
+}
+
+ul a {
+	color: white;
+	text-decoration: none;
+}
+
+ul a:hover {
+	color: var(--blue);
 }
 
 h1 {
@@ -13,24 +76,10 @@ h1 {
 	width: fit-content;
 }
 
-.gradient-top {
-	width: 100%;
-	height: 20%;
-	position: absolute;
-	background: linear-gradient(
-		180deg,
-		rgb(0, 30, 112),
-		rgba(0, 30, 112, 0.705),
-		rgba(0, 30, 112, 0.432),
-		rgba(0, 30, 112, 0.13),
-		rgba(0, 30, 112, 0)
-	);
-	z-index: -1;
-}
-
 .header-box {
 	display: flex;
 	justify-content: center;
+	margin-top: 10vh;
 }
 
 .header-box h1 {
@@ -51,7 +100,8 @@ h1 {
 }
 
 .h-img-container {
-	width: 25%;
+	z-index: 999;
+	width: 40%;
 	aspect-ratio: 1 / 1;
 	position: relative;
 	margin: 5% 5%;
@@ -80,7 +130,7 @@ h1 {
 
 @media (max-width: 750px) {
 	.header-box {
-		flex-direction:column;
+		flex-direction: column;
 	}
 
 	.header-text {
