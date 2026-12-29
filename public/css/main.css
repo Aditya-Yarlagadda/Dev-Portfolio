@@ -1,7 +1,7 @@
 :root {
-	--bg-color: rgb(1, 0, 14);
-	--blue: rgb(80, 130, 255);
-	--dark-blue: rgb(62, 94, 255);
+	--bg-color: rgb(0, 4, 19);
+	--blue: rgb(24, 52, 125);
+	--dark-blue: rgba(39, 64, 186, 0.481);
 }
 
 body {
@@ -112,7 +112,7 @@ h1 {
 	position: absolute;
 	inset: -10px;
 	border-radius: 50%;
-	background: linear-gradient(45deg, rgb(64, 134, 255) 55%, rgb(13, 43, 124));
+	background: linear-gradient(45deg, var(--blue) 55%, var(--dark-blue));
 	z-index: -1;
 	filter: blur(25px);
 }
