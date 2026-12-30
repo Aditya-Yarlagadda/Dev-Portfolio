@@ -5,6 +5,12 @@ let cursorX = 0,
 	cursorY = 0;
 let glowX = 0,
 	glowY = 0;
+var times = 0;
+
+window.addEventListener("load", () => {
+	const wide = window.matchMedia("(min-width: 750px)").matches;
+	document.body.classList.add(wide ? "intro-wide" : "intro-narrow");
+});
 
 document.addEventListener("mousemove", (e) => {
 	cursorX = e.clientX;
@@ -21,4 +27,11 @@ function follow() {
 
 follow();
 
-
+$(".dev-name").addEventListener("animationend", () => {
+	times += 1;
+	if (times === 3) {
+		document.querySelectorAll(".hero h3 span").forEach((span) => {
+			span.classList.add("reveal");
+		});
+	}
+});

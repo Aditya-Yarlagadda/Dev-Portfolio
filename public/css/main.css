@@ -17,6 +17,17 @@
 	}
 }
 
+@keyframes slide {
+	from {
+		transform: translateX(-30px);
+		opacity: 0;
+	}
+	to {
+		transform: translateX(0);
+		opacity: 1;
+	}
+}
+
 @keyframes wipe-away {
 	to {
 		clip-path: inset(0 0 0 100%);
@@ -72,48 +83,20 @@ body::after {
 	position: relative;
 }
 
-.header-nav {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-}
-
-.header-nav ul {
-	display: flex;
-	justify-content: space-between;
-	list-style: none;
-	gap: clamp(1rem, 10vw, 3rem);
-	margin: 0;
-	padding: 0;
-}
-
 ul a {
 	color: white;
 	text-decoration: none;
 }
 
-ul a:hover {
-	color: var(--blue);
-}
-
 h1 {
-	font-weight: 900;
+	font-weight: 800;
 	width: fit-content;
 }
 
 .header-box {
 	display: flex;
 	justify-content: center;
-	margin-top: 10vh;
-}
-
-.header-box h1 {
-	font-size: clamp(1rem, 2vw, 2rem);
-}
-
-.header-box h3 {
-	font-size: clamp(0.8rem, 2vw, 1.5rem);
-	max-width: 30ch;
+	margin-top: 5vh;
 }
 
 .header-text {
@@ -150,13 +133,32 @@ h1 {
 }
 
 .hero h1 {
-	font-size: clamp(1rem, 5vw, 9rem);
+	font-size: clamp(1rem, 2.2vw, 1.5rem);
+	margin-bottom: 1px;
+}
+
+.hero h3 {
+	font-size: clamp(0.5rem, 3vw, 2.5rem);
+	max-width: 30ch;
+}
+
+.hero h3 span {
+	display: inline-block;
+	opacity: 0;
+}
+
+body.intro-wide .dev-name {
+	animation: drop 1s ease;
+}
+
+body.intro-narrow .dev-name {
+	animation: slide 1s ease;
 }
 
 .dev-name {
+	font-size: clamp(2rem, 8.5vw, 10rem);
 	position: relative;
 	display: inline-block;
-	animation: drop 1s ease;
 	background: linear-gradient(90deg, var(--gradient-blue), var(--gradient-dark-blue));
 	-webkit-background-clip: text;
 	background-clip: text;
@@ -167,13 +169,13 @@ h1 {
 	content: "";
 	position: absolute;
 	left: 0;
-	bottom: -0.10em;
+	bottom: -0.1em;
 	width: 100%;
 	height: 5px;
 	border-radius: 1px;
 	background: linear-gradient(90deg, var(--gradient-blue), var(--dark-blue));
 	transform: scaleX(0);
-	animation: draw-line 1s ease 1s forwards
+	animation: draw-line 1s ease 1s forwards;
 }
 
 .dev-name::after {
@@ -186,13 +188,23 @@ h1 {
 	animation: wipe-away 1s ease 1s forwards;
 }
 
+.reveal {
+	animation: drop 1s ease both;
+	animation-delay: calc(var(--i, 0) * 0.5s);
+	color: rgb(164, 199, 255)
+}
+
 @media (max-width: 750px) {
+	body::after {
+		background-image: radial-gradient(circle 200px at var(--x, 50%) var(--y, 50%), rgba(24, 97, 255, 0.156), transparent);
+	}
+
 	.header-box {
 		flex-direction: column;
 	}
 
 	.header-text {
-		text-align: center;
+		text-align: left;
 	}
 
 	.header-box {
