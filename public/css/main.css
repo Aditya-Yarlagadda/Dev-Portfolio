@@ -40,23 +40,6 @@
 	}
 }
 
-body {
-	background-color: var(--bg-color);
-	min-height: 100vh;
-	color: white;
-	font-family: "Plus Jakarta Sans";
-	margin: 0;
-}
-
-body::after {
-	content: "";
-	z-index: 1000;
-	position: fixed;
-	background-image: radial-gradient(circle 300px at var(--x, 50%) var(--y, 50%), rgba(24, 97, 255, 0.156), transparent);
-	pointer-events: none;
-	inset: 0;
-}
-
 .hero {
 	position: relative;
 	min-height: 0vh;

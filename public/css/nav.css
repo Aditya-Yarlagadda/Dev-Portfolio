@@ -1,10 +1,32 @@
 :root {
-    --nav-color: rgb(220, 232, 255);
-    --nav-secondary: rgb(173, 202, 255);
+	--nav-color: rgb(149, 186, 255);
+	--nav-secondary: rgb(209, 225, 255);
+	--bg-color: rgb(0, 4, 19);
+	--blue: rgb(24, 52, 125);
+	--dark-blue: rgba(39, 64, 186, 0.481);
+	--gradient-blue: rgb(73, 125, 255);
+	--gradient-dark-blue: rgb(81, 168, 255);
+}
+
+body {
+	background-color: var(--bg-color);
+	min-height: 100vh;
+	color: white;
+	font-family: "Plus Jakarta Sans";
+	margin: 0;
+}
+
+body::after {
+	content: "";
+	z-index: 1000;
+	position: fixed;
+	background-image: radial-gradient(circle 300px at var(--x, 50%) var(--y, 50%), rgba(24, 97, 255, 0.156), transparent);
+	pointer-events: none;
+	inset: 0;
 }
 
 .header-nav a {
-    color: var(--nav-color);
+	color: var(--nav-color);
 }
 
 .header-nav {
@@ -25,7 +47,7 @@
 }
 
 .header-nav li {
-    position: relative;
+	position: relative;
 }
 
 .header-nav ul li::before {
@@ -37,15 +59,19 @@
 	height: 3px;
 	border-radius: 1px;
 	background: var(--nav-secondary);
-    transform-origin: left;
+	transform-origin: left;
 	transition: transform 0.3s ease;
 	transform: scaleX(0);
 }
 
 .header-nav ul li:hover::before {
-    transform: scaleX(1);
+	transform: scaleX(1);
 }
 
 .header-nav ul a:hover {
-    color: var(--nav-secondary);
+	color: var(--nav-secondary);
+}
+
+.header-nav a.active {
+	color: var(--nav-secondary);
 }
