@@ -5,6 +5,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Experiences and Work</title>
 		<link rel="stylesheet" href="../css/nav.css" />
+		<link rel="stylesheet" href="../css/work.css" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -14,15 +15,49 @@
 		<link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
 	</head>
 	<body>
+		<div class="hero"></div>
 		<nav class="header-nav">
 			<a href="/" class="logo">Aditya&lt;/&gt;</a>
 			<ul>
-				<li><a href="/" class="active">Home</a></li>
+				<li><a href="/">Home</a></li>
 				<li><a href="/experience">Experience</a></li>
-				<li><a href="/work">Work</a></li>
+				<li><a href="/work" class="active">Work</a></li>
 			</ul>
 		</nav>
-        <div class="program display"></div>
-        <script src="../js/follow-cursor.js"></script>
+		<div class="program-container">
+			<div class="display">
+				<div class="display-txt">
+					<h2 class="display-title">Simon Game</h2>
+					<p class="display-desc">
+						My version of the classic Simon Game, a memory game where you repeat an ever-growing sequence of colored
+						squares. Created with HTML, CSS, and JavaScript.
+					</p>
+					<a href="https://github.com/Aditya-Yarlagadda/simon-game"
+						><img src="../assets/images/GithubLogo.svg" alt="Github Logo" height="28" width="28"
+					/></a>
+				</div>
+				<div class="video-container">
+					<div class="video-wrap">
+						<video
+							src="../assets/videos/Simon-Game-Demo.mp4"
+							class="display-video"
+							muted
+							loop
+							playsinline
+							preload="none"
+							poster="../assets/images/Simon-Game-Poster.webp"
+							aria-label="Video Demonstration of Simon Game"
+							data-video="one"
+							data-state="unpaused"
+						></video>
+						<button class="video-toggle" data-video="one">
+							<img src="../assets/images/pause.svg" alt="Pause/Play Button" />
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<script src="../js/follow-cursor.js"></script>
+		<script src="../js/work.js"></script>
 	</body>
 </html>

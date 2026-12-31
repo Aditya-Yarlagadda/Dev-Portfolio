@@ -8,6 +8,32 @@
 	--gradient-dark-blue: rgb(81, 168, 255);
 }
 
+.hero {
+	position: relative;
+	min-height: 0vh;
+	padding: 2rem clamp(1.5rem, 8vw, 8rem);
+	color: white;
+	background:
+		radial-gradient(ellipse 50% 300px at 50% -5%, rgba(57, 158, 252, 0.352), transparent),
+		radial-gradient(ellipse 40% 300px at 65% -5%, rgba(27, 38, 255, 0.362), transparent), var(--bg-color);
+}
+
+.hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background-image:
+		linear-gradient(rgba(69, 122, 255, 0.121) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+	background-size: 110px 110px;
+	mask-image: linear-gradient(to bottom, black, transparent 70%);
+}
+
+.hero > * {
+	position: relative;
+}
+
 body {
 	background-color: var(--bg-color);
 	min-height: 100vh;
@@ -64,11 +90,13 @@ body::after {
 	transform: scaleX(0);
 }
 
-.header-nav ul li:hover::before {
+.header-nav ul li:hover::before,
+.header-nav ul li:focus-within::before {
 	transform: scaleX(1);
 }
 
-.header-nav ul a:hover {
+.header-nav ul a:hover,
+.header.nav ul a:focus-within {
 	color: var(--nav-secondary);
 }
 

@@ -1,0 +1,65 @@
+.header-nav {
+    padding: 2rem clamp(1.5rem, 8vw, 8rem);
+}
+
+a {
+    text-decoration: none;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.hero {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+}
+
+.program-container {
+    display: flex;
+    justify-content: center;
+    padding: 2rem clamp(1.5rem, 8vw, 8rem);
+    max-width: 1500px;
+    margin-inline: auto;
+    box-sizing: border-box
+}
+
+.display {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2rem;
+}
+
+.video-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.video-wrap {
+    position: relative;
+    width: 90%;
+    max-width: 550px;
+}
+
+.display-video {
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.video-toggle {
+    position: absolute;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    right: 5px;
+    bottom: 5px;
+}
