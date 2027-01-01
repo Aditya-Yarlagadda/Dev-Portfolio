@@ -25,16 +25,25 @@
 			</ul>
 		</nav>
 		<div class="program-container">
+			<h1 style="text-align: center">My Programs</h1>
 			<div class="display">
 				<div class="display-txt">
-					<h2 class="display-title">Simon Game</h2>
+					<h2><a href="/games/simon-game" class="display-title">Simon Game</a></h2>
 					<p class="display-desc">
 						My version of the classic Simon Game, a memory game where you repeat an ever-growing sequence of colored
 						squares. Created with HTML, CSS, and JavaScript.
 					</p>
-					<a href="https://github.com/Aditya-Yarlagadda/simon-game"
-						><img src="../assets/images/GithubLogo.svg" alt="Github Logo" height="28" width="28"
-					/></a>
+					<div class="github-container">
+						<a href="https://github.com/Aditya-Yarlagadda/simon-game"
+							><img
+								src="../assets/images/GithubLogo.svg"
+								alt="Github Logo"
+								height="50"
+								width="50"
+								class="github-logo"
+						/></a>
+						<p>View Code</p>
+					</div>
 				</div>
 				<div class="video-container">
 					<div class="video-wrap">
@@ -44,18 +53,103 @@
 							muted
 							loop
 							playsinline
+							disablepictureinpicture
 							preload="none"
 							poster="../assets/images/Simon-Game-Poster.webp"
 							aria-label="Video Demonstration of Simon Game"
 							data-video="one"
 							data-state="unpaused"
 						></video>
+						<div class="cover invisible" data-video="one"></div>
 						<button class="video-toggle" data-video="one">
 							<img src="../assets/images/pause.svg" alt="Pause/Play Button" />
 						</button>
 					</div>
 				</div>
 			</div>
+			<hr class="display-break" />
+			<div class="display">
+				<div class="display-txt">
+					<h2><a href="/games/drum-kit" class="display-title">Drum Kit</a></h2>
+					<p class="display-desc">
+						A playable drum kit you can control with your keyboard or mouse. Created with HTML, CSS, and JavaScript.
+					</p>
+					<div class="github-container">
+						<a href="https://github.com/Aditya-Yarlagadda/Drum-Kit-Project"
+							><img
+								src="../assets/images/GithubLogo.svg"
+								alt="Github Logo"
+								height="50"
+								width="50"
+								class="github-logo"
+						/></a>
+						<p>View Code</p>
+					</div>
+				</div>
+				<div class="video-container">
+					<div class="video-wrap">
+						<video
+							src="../assets/videos/Drum-Kit-Demo.mp4"
+							class="display-video"
+							muted
+							loop
+							playsinline
+							disablepictureinpicture
+							preload="none"
+							poster="../assets/images/Drum-Kit-Poster.png"
+							aria-label="Video Demonstration of Drum Kit"
+							data-video="two"
+							data-state="unpaused"
+						></video>
+						<div class="cover invisible" data-video="two"></div>
+						<button class="video-toggle" data-video="two">
+							<img src="../assets/images/pause.svg" alt="Pause/Play Button" />
+						</button>
+					</div>
+				</div>
+			</div>
+			<hr class="display-break">
+			<div class="display">
+				<div class="display-txt">
+					<h2><a href="https://marlowby.adityayarlagadda.dev/" class="display-title">Marlowby - Cities to Explore</a></h2>
+					<p class="display-desc">
+						A Demo Website featuring a fake subscription site named Marlowby. Created for the BPA Website Design and Development Competition with HTML, CSS, and Javascript. 
+					</p>
+					<div class="github-container">
+						<a href="https://github.com/Aditya-Yarlagadda/Marlowby"
+							><img
+								src="../assets/images/GithubLogo.svg"
+								alt="Github Logo"
+								height="50"
+								width="50"
+								class="github-logo"
+						/></a>
+						<p>View Code</p>
+					</div>
+				</div>
+				<div class="video-container">
+					<div class="video-wrap">
+						<video
+							src="../assets/videos/Marlowby-Demo.mp4"
+							class="display-video"
+							muted
+							loop
+							playsinline
+							disablepictureinpicture
+							preload="none"
+							poster="../assets/images/Marlowby-Poster.png"
+							aria-label="Video Demonstration of Marlowby - Cities to Explore"
+							data-video="three"
+							data-state="unpaused"
+						></video>
+						<div class="cover invisible" data-video="three"></div>
+						<button class="video-toggle" data-video="three">
+							<img src="../assets/images/pause.svg" alt="Pause/Play Button" />
+						</button>
+					</div>
+				</div>
+			</div>
+			
 		</div>
 		<script src="../js/follow-cursor.js"></script>
 		<script src="../js/work.js"></script>

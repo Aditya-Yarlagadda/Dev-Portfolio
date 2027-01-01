@@ -42,10 +42,16 @@ document.querySelectorAll(".video-toggle").forEach((toggle) => {
 			video.play();
 			video.dataset.state = "unpaused";
 			toggle.querySelector("img").setAttribute("src", "../assets/images/pause.svg");
+			$(`.cover[data-video = "${toggleNum}"]`).classList.add("invisible");
 		} else {
 			video.pause();
 			video.dataset.state = "paused";
 			toggle.querySelector("img").setAttribute("src", "../assets/images/play.svg");
+			$(`.cover[data-video = "${toggleNum}"]`).classList.remove("invisible");
 		}
 	});
 });
+
+let marlowbyVid = $('.display-video[data-video = "three"]')
+marlowbyVid.defaultPlaybackRate = 1.5;
+marlowbyVid.playbackRate = 1.5;

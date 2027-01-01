@@ -49,6 +49,8 @@ body::after {
 	background-image: radial-gradient(circle 300px at var(--x, 50%) var(--y, 50%), rgba(24, 97, 255, 0.156), transparent);
 	pointer-events: none;
 	inset: 0;
+	opacity: var(--opacity, 0);
+	transition: opacity 4s ease;
 }
 
 .header-nav a {
@@ -61,6 +63,7 @@ body::after {
 	align-items: center;
 	text-decoration: none;
 	font-size: clamp(1rem, 4vw, 1.5rem);
+	font-weight: 500;
 }
 
 .header-nav ul {

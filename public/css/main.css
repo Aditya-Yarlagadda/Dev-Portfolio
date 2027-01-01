@@ -105,11 +105,11 @@ h1 {
 }
 
 body.intro-wide .dev-name {
-	animation: drop 1s ease;
+	animation: drop 1s ease both;
 }
 
 body.intro-narrow .dev-name {
-	animation: slide 1s ease;
+	animation: slide 1s ease both;
 }
 
 .dev-name {
@@ -120,6 +120,7 @@ body.intro-narrow .dev-name {
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
+	opacity: 0;
 }
 
 .dev-name::before {
@@ -132,7 +133,6 @@ body.intro-narrow .dev-name {
 	border-radius: 1px;
 	background: linear-gradient(90deg, var(--gradient-blue), var(--dark-blue));
 	transform: scaleX(0);
-	animation: draw-line 1s ease 1s forwards;
 }
 
 .dev-name::after {
@@ -142,7 +142,16 @@ body.intro-narrow .dev-name {
 	color: white;
 	-webkit-text-fill-color: white;
 	clip-path: inset(0 0 0 0);
-	animation: wipe-away 1s ease 1s forwards;
+}
+
+body.intro-wide .dev-name::before,
+body.intro-narrow .dev-name::before {
+	animation: draw-line 1s ease 1.1s forwards;
+}
+
+body.intro-wide .dev-name::after,
+body.intro-narrow .dev-name::after {
+	animation: wipe-away 1s ease 1.1s forwards;
 }
 
 .reveal {
